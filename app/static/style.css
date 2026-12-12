@@ -16,7 +16,8 @@
 
 /* Leave the middle of the portrait frame to the characters. */
 .top-header .live-line { justify-content: center; }
-.laws-panel { top: 10.5%; left: 7%; width: 86%; padding: 1.4cqw 2.5cqw; }
+.top-hud { position: absolute; z-index: 2; top: 10.5%; left: 7%; width: 86%; }
+.laws-panel { position: relative; top: auto; left: auto; width: auto; padding: 1.4cqw 2.5cqw; }
 .laws-panel ol { padding-left: 3.2cqw; margin: .45cqw 0; overflow-wrap: anywhere; }
 .laws-panel h2 { margin: 0; }
 .law-command { margin: .5cqw 0 0; font-size: 2cqw; font-weight: 700; color: #773e36; }
@@ -32,3 +33,28 @@
 .scene-labels { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; }
 .scene-label { position: absolute; left: 0; top: 0; max-width: 22cqw; padding: .36cqw .85cqw; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; border: 1px solid #fff0c480; border-radius: .65cqw; background: #18243dee; color: #fff3da; box-shadow: 0 .22cqw .55cqw #14132599; font-size: 2.6cqw; font-weight: 900; line-height: 1.15; }
 .scene-label.king-label { max-width: 40cqw; padding: .5cqw 1.2cqw; background: #ffe193; color: #352339; font-size: 3cqw; }
+
+.petition-card { bottom: 17%; }
+.banquet-line { display: flex; justify-content: space-between; gap: .8cqw; font-size: 2.45cqw; line-height: 1.2; color: #ffe3a3; }
+.banquet-line span { color: #fff1d2; }
+.banquet-track { height: .85cqw; border-radius: 99px; overflow: hidden; background: #394968; }
+.banquet-track i { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #ed9e4f, #ffe497); transition: width .45s ease; }
+.gift-thanks { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; margin: .15cqw 0; color: #ffe5ad; font-size: 2.12cqw; font-weight: 800; }
+.banquet .bottom-hud { box-shadow: 0 0 1.7cqw #f3bb64a0; }
+.banquet .king-label { box-shadow: 0 0 1.35cqw #ffdc72; }
+
+.court-event { margin: 1.4cqw auto 0; width: 92%; padding: 1.25cqw 2.1cqw; border-color: #e4ba70; }
+.court-event header { display: flex; justify-content: space-between; align-items: baseline; gap: 1cqw; }
+.court-event h2 { margin: 0; color: #ffdc94; font: 900 3.2cqw/1.1 'Roboto Slab', Georgia, serif; }
+.court-event p { margin: .55cqw 0; color: #fff3da; font-size: 2.6cqw; line-height: 1.2; }
+.court-event header span { color: #ffdc94; font-size: 2.75cqw; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.court-event-choices { display: flex; gap: 1cqw; }
+.court-event-choices span { padding: .2cqw 1cqw; border-radius: .65cqw; background: #ffe193; color: #251b36; font-size: 2.9cqw; font-weight: 900; }
+.court-event p:empty, .court-event[hidden] { display: none; }
+
+.royal-goal { margin: 0 0 .45cqw; padding: 0 0 .6cqw; border-bottom: 1px solid #deb77970; color: #fff3da; font-size: 2.8cqw; line-height: 1.15; }
+.royal-goal b { color: #ffdc94; }
+.royal-goal span { margin: 0 .5cqw; color: #e4ba70; }
+.scene-label.guard-label { max-width: 24cqw; background: #19374cf5; border-color: #9cdae9; font-size: 2.5cqw; }
+.stage-coup .world-tint { animation: galaxy-flash .5s ease-out .62s both; }
+@keyframes galaxy-flash { 0%, 100% { opacity: 1; background-color: transparent; } 30% { background-color: #ab64df88; } }

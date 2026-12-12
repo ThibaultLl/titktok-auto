@@ -7,9 +7,11 @@ services:
       TIKTOK_USERNAME: ${TIKTOK_USERNAME:-}
       TIKTOK_OBSERVE_ONLY: ${TIKTOK_OBSERVE_ONLY:-false}
       LAW_GIFT_GOAL: ${LAW_GIFT_GOAL:-30}
+      BANQUET_GIFT_GOAL: ${BANQUET_GIFT_GOAL:-5}
       SIMULATION_MODE: ${SIMULATION_MODE:-true}
       LIKE_GOAL: ${LIKE_GOAL:-500}
-      QUEUE_MAX_SIZE: ${QUEUE_MAX_SIZE:-20}
+      QUEUE_MAX_SIZE: ${QUEUE_MAX_SIZE:-300}
+      QUEUE_DB_PATH: /data/audience.sqlite3
     ports:
       - "8000:8000"
     models:
@@ -19,6 +21,10 @@ services:
     volumes:
       - ./app/static/assets:/app/app/static/assets
       - ./app/static/sounds:/app/app/static/sounds
+      - audience-data:/data
+
+volumes:
+  audience-data:
 
 models:
   llm:

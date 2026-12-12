@@ -73,15 +73,18 @@ class TikTokListener:
                     self.record("comment")
                     if self.observe_only:
                         return
-                    user = event.user
-                    message = getattr(event, "comment", "").strip()
+                    user = getattr(event, "user", None)
+                    message = (getattr(event, "content", None) or getattr(event, "comment", None) or "").strip()
                     if message:
-                        await self.on_participant(Participant(
-                            username=getattr(user, "nickname", "Visiteur"),
+                        accepted = await self.on_participant(Participant(
+                            username=getattr(user, "nickname", None) or getattr(user, "unique_id", None) or "Visiteur",
                             message=message,
                             avatar=_avatar_url(user),
                             viewer_id=_viewer_id(user),
                         ))
+                        self.received["comment_accepted" if accepted else "comment_rejected"] += 1
+                    else:
+                        self.received["comment_empty"] += 1
 
                 @self.client.on(LikeEvent)
                 async def like(event):
@@ -102,7 +105,8 @@ class TikTokListener:
                     diamonds = int(getattr(gift_info, "diamond_count", 1) or 1)
                     repeats = max(1, int(getattr(event, "repeat_count", 1) or 1))
                     await self.on_gift(getattr(user, "nickname", "Visiteur"), _avatar_url(user),
-                                       getattr(gift_info, "name", "Cadeau"), diamonds * repeats, _viewer_id(user))
+                                       getattr(gift_info, "name", "Cadeau"), diamonds * repeats,
+                                       _viewer_id(user), repeats)
 
                 @self.client.on(FollowEvent)
                 async def follow(event):

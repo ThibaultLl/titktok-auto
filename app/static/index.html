@@ -5,7 +5,7 @@
   <meta name="theme-color" content="#18243d"><title>L'Audience du Roi · La place du royaume</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800;900&family=Roboto+Slab:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/style.css?v=royal-cell-2">
+  <link rel="stylesheet" href="/static/style.css?v=royal-guard-1">
 </head>
 <body>
 <main class="game-screen" id="stage">
@@ -17,11 +17,18 @@
     <h1>L'AUDIENCE <span>DU ROI</span></h1>
   </header>
 
-  <section class="laws-panel hud-card">
-    <h2>📜 LOIS DU ROYAUME</h2>
-    <ol id="lawList"><li>Tout sujet peut demander audience.</li><li>Le roi a le dernier mot.</li></ol>
-    <p class="law-command"><span id="lawGoal">30</span> points de cadeaux · <b>loi 1 : ton texte</b> (ou loi 2)</p>
-  </section>
+  <div class="top-hud">
+    <section class="laws-panel hud-card">
+      <h2>📜 LOIS DU ROYAUME</h2>
+      <ol id="lawList"><li>Tout sujet peut demander audience.</li><li>Le roi a le dernier mot.</li></ol>
+      <p class="law-command"><span id="lawGoal">30</span> points de cadeaux · <b>loi 1 : ton texte</b> (ou loi 2)</p>
+    </section>
+    <section class="court-event hud-card" id="courtEvent" aria-label="Défi du chat" hidden>
+      <header><h2 id="courtEventTitle" aria-live="polite"></h2><span id="courtEventTimer"></span></header>
+      <p id="courtEventInstruction"></p>
+      <div class="court-event-choices" id="courtEventChoices"></div>
+    </section>
+  </div>
 
   <div class="scene-toast" id="sceneToast" aria-live="polite"></div>
 
@@ -32,11 +39,17 @@
   </section>
 
   <section class="bottom-hud">
-    <div class="court-stats"><span><b id="queueCount">0</b> en file</span><span><b id="graced">0</b> graciés</span><span><b id="jailed">0</b> au cachot</span><span>♥ <b id="likes">0</b>/<span id="likeGoal">500</span></span></div>
+    <p class="royal-goal"><b>🌌 1 Galaxie</b> pour détrôner le roi <span>·</span> <b>!garde</b> pour postuler</p>
+    <div class="banquet-line"><b id="banquetTitle">🎁 Banquet royal</b><span id="banquetCounter">0 / 5 cadeaux</span></div>
+    <div class="banquet-track" role="progressbar" aria-label="Cadeaux pour le banquet" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="banquetTrack"><i id="banquetFill"></i></div>
+    <p id="giftThanks" class="gift-thanks" hidden></p>
+    <div class="court-stats"><span><b id="queueCount">0</b> en file <small id="queueInAudience" hidden>· 1 en cours</small></span><span><b id="graced">0</b> graciés</span><span><b id="jailed">0</b> au cachot</span><span>♥ <b id="likes">0</b>/<span id="likeGoal">500</span></span></div>
+    <p id="queueOverflow" class="gift-thanks" hidden></p>
     <div class="like-track" aria-label="Objectif de révolte"><div class="meter-fill" id="meterFill"></div></div>
   </section>
 
   <audio id="backgroundMusic" src="/static/sounds/king-welcome.mp3" autoplay loop preload="auto"></audio>
+  <audio id="danceTrack" src="/static/sounds/allo-doudou.mp3" preload="auto"></audio>
 </main>
-<script src="/static/game.bundle.js?v=royal-cell-3" defer></script><script src="/static/app.js?v=royal-cell-1" defer></script>
+<script src="/static/game.bundle.js?v=court-props-1" defer></script><script src="/static/app.js?v=court-props-1" defer></script>
 </body></html>

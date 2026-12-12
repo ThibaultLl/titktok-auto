@@ -19,9 +19,17 @@ La piste `app/static/sounds/king-welcome.mp3` est jouée en boucle à l'ouvertur
 
 ## Tester dans `/admin`
 
-Ajoutez un sujet pour déclencher un jugement, ajoutez des likes pour faire avancer la jauge, ou envoyez une Rose, un Donut ou une Galaxie. Les seuils de cadeaux sont basés sur la valeur en pièces déclarée par TikTok: moins de 30 pièces place le sujet en priorité, de 30 à 99 pièces accorde la grâce et l'inscrit au tableau d'honneur, et 100 pièces ou plus provoque un règne d'usurpateur de trois minutes. En simulation, le champ Montant permet de faire varier cette valeur. Les vraies pièces varient selon le cadeau reçu.
+Le banquet royal s’ouvre tous les cinq cadeaux, quelle que soit leur valeur. La scène remercie le dernier donateur et lance une animation collective au palier. Le seuil peut être réglé avec `BANQUET_GIFT_GOAL` dans `.env`.
 
-Une audience ordinaire a une chance sur quatre d'obtenir la grâce. Les cadeaux qui anoblissent gardent leur effet garanti. Les points des cadeaux s'additionnent par compte pour modifier les lois. Après 30 points par défaut, écrivez `loi 1 : ton texte` ou `loi 2 : ton texte` dans le chat. Adopter une loi (5 à 72 caractères) dépense les points requis. Les lois et les crédits sont conservés jusqu'au redémarrage du jeu.
+Pendant le LIVE, le premier défi du chat arrive au bout de 15 secondes, puis le suivant démarre 48 secondes après la fin du précédent. Lors de leur défi, `!poules` ouvre l’enclos ou `!tonneaux` lance les tonneaux dans la place. Un seul message suffit et ces deux événements démarrent aussi si le compte à rebours expire. Trois comptes distincts peuvent lancer une parade avec `!parade` ou libérer le prisonnier avec `!liberte`. Le vote `!or` ou `!nuit` change l’éclairage de la place pendant 25 secondes. Chaque défi dure au plus 22 secondes et les commandes de défi n’ajoutent aucune requête à la file. La régie permet de démarrer un défi pour le tester hors LIVE.
+
+Ajoutez un sujet pour déclencher un jugement, ajoutez des likes pour faire avancer la jauge, ou envoyez une Rose, un Donut ou une Galaxie. Une Galaxie déclenche la chute du roi et donne la couronne au donateur pendant trois minutes. Pour les autres cadeaux, moins de 30 pièces donne une audience prioritaire. À partir de 30 pièces, le donateur est anobli.
+
+Écrivez `!garde` ou demandez à devenir garde dans votre requête. Si le roi accepte, votre personnage prend l’un des deux postes derrière lui. Une fois les deux postes occupés, le nouveau garde remplace celui nommé le plus anciennement.
+
+Réclamer la couronne ou annoncer qu’on va détrôner le roi dans le chat mène directement au cachot. Le roi rappelle à voix haute qu’il fallait envoyer une Galaxie.
+
+Une audience ordinaire reçoit la grâce avec une probabilité de 35 %. Après quatre refus consécutifs, la prochaine audience ordinaire est graciée. Les cadeaux qui anoblissent gardent leur effet garanti. Les points des cadeaux s'additionnent par compte pour modifier les lois. Après 30 points par défaut, écrivez `loi 1 : ton texte` ou `loi 2 : ton texte` dans le chat. Adopter une loi (5 à 72 caractères) dépense les points requis. Les lois et les crédits sont conservés jusqu'au redémarrage du jeu.
 
 Pour désactiver le panneau, définissez `SIMULATION_MODE=false` dans `.env`, puis redémarrez `docker-compose up -d`. La route `/api/simulate` renverra alors une erreur 403.
 
@@ -32,8 +40,10 @@ Pour désactiver le panneau, définissez `SIMULATION_MODE=false` dans `.env`, pu
 | `TIKTOK_USERNAME` | vide | Pseudo du compte TikTok LIVE |
 | `SIMULATION_MODE` | `true` | Autorise les actions depuis `/admin` |
 | `LIKE_GOAL` | `500` | Nombre de likes par cycle de révolte |
-| `QUEUE_MAX_SIZE` | `20` | Nombre maximal de sujets en attente |
+| `QUEUE_MAX_SIZE` | `300` | Nombre maximal de sujets en attente |
 | `MODEL_ARTIFACT` | `ai/qwen2.5:0.5B-F16` | Modèle Docker Model Runner défini et provisionné par Compose |
+
+La file des audiences est enregistrée dans le volume Docker `audience-data`. Un redémarrage conserve les requêtes en attente et remet en file celle qui n’a pas terminé son audience. Six sujets au maximum sont représentés à l’écran, tandis que le compteur affiche toute la file.
 
 Après modification de `.env`, relancez `docker-compose up -d`. Le premier téléchargement du modèle demande un accès Internet. Les événements WebSocket sont servis sur `/ws`.
 
