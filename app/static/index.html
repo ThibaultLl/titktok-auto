@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#18243d"><title>L'Audience du Roi · La place du royaume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800;900&family=Roboto+Slab:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=royal-cell-2">
+</head>
+<body>
+<main class="game-screen" id="stage">
+  <canvas id="world" aria-label="Place médiévale en 3D"></canvas>
+  <div class="world-tint"></div>
+  <div class="scene-labels" id="sceneLabels" aria-hidden="true"></div>
+  <header class="top-header">
+    <div class="live-line"><span class="live-pill" id="tiktokStatus"><i></i> CONNEXION TIKTOK…</span></div>
+    <h1>L'AUDIENCE <span>DU ROI</span></h1>
+  </header>
+
+  <section class="laws-panel hud-card">
+    <h2>📜 LOIS DU ROYAUME</h2>
+    <ol id="lawList"><li>Tout sujet peut demander audience.</li><li>Le roi a le dernier mot.</li></ol>
+    <p class="law-command"><span id="lawGoal">30</span> points de cadeaux · <b>loi 1 : ton texte</b> (ou loi 2)</p>
+  </section>
+
+  <div class="scene-toast" id="sceneToast" aria-live="polite"></div>
+
+  <section class="petition-card hud-card" id="petition">
+    <div class="petition-head"><div class="avatar" id="avatar">?</div><div class="petitioner"><small id="personTitle">NOUVELLE AUDIENCE</small><h2 id="personName">Le Roi attend vos requêtes</h2></div><div id="seal" class="verdict-stamp"><span id="sealIcon">♛</span><b id="sealText">EN ATTENTE</b></div></div>
+    <p class="request" id="request">Écris ta requête dans le chat pour entrer sur la place.</p>
+    <p class="sentence" id="sentence"></p>
+  </section>
+
+  <section class="bottom-hud">
+    <div class="court-stats"><span><b id="queueCount">0</b> en file</span><span><b id="graced">0</b> graciés</span><span><b id="jailed">0</b> au cachot</span><span>♥ <b id="likes">0</b>/<span id="likeGoal">500</span></span></div>
+    <div class="like-track" aria-label="Objectif de révolte"><div class="meter-fill" id="meterFill"></div></div>
+  </section>
+
+  <audio id="backgroundMusic" src="/static/sounds/king-welcome.mp3" autoplay loop preload="auto"></audio>
+</main>
+<script src="/static/game.bundle.js?v=royal-cell-3" defer></script><script src="/static/app.js?v=royal-cell-1" defer></script>
+</body></html>

@@ -1,0 +1,26 @@
+services:
+  app:
+    build: .
+    container_name: audience-roi-app
+    restart: unless-stopped
+    environment:
+      TIKTOK_USERNAME: ${TIKTOK_USERNAME:-}
+      TIKTOK_OBSERVE_ONLY: ${TIKTOK_OBSERVE_ONLY:-false}
+      LAW_GIFT_GOAL: ${LAW_GIFT_GOAL:-30}
+      SIMULATION_MODE: ${SIMULATION_MODE:-true}
+      LIKE_GOAL: ${LIKE_GOAL:-500}
+      QUEUE_MAX_SIZE: ${QUEUE_MAX_SIZE:-20}
+    ports:
+      - "8000:8000"
+    models:
+      llm:
+        endpoint_var: DMR_URL
+        model_var: DMR_MODEL
+    volumes:
+      - ./app/static/assets:/app/app/static/assets
+      - ./app/static/sounds:/app/app/static/sounds
+
+models:
+  llm:
+    model: ${MODEL_ARTIFACT:-ai/qwen2.5:0.5B-F16}
+    context_size: 4096
